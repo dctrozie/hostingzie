@@ -1,0 +1,15 @@
+services:
+  botnex-worker:
+    build: .
+    container_name: botnex-worker
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8080:8080"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp
